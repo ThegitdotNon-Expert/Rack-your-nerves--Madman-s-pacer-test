@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d2x6ahi2vu61h"]
+
+[ext_resource type="PackedScene" uid="uid://blp1ek0o2fv4p" path="res://Character.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://ba0uqtvjir3ry" path="res://Point.gd" id="1_e2o6t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_80nbo"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ewhre"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ewhre"]
+size = Vector2(2000, 20)
+
+[node name="Game" type="Node2D" unique_id=201829207]
+script = ExtResource("1_e2o6t")
+
+[node name="CharacterBody2D" parent="." unique_id=903159213 instance=ExtResource("1_80nbo")]
+position = Vector2(50, 400)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=679955158]
+offset = Vector2(1000, 0)
+zoom = Vector2(0.58, 0.58)
+
+[node name="Walls" type="Node" parent="." unique_id=905950584]
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1380508140]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=1935201284]
+shape = SubResource("WorldBoundaryShape2D_80nbo")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1330649779]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=348605049]
+position = Vector2(2000, 0)
+shape = SubResource("WorldBoundaryShape2D_ewhre")
+
+[node name="Floor" type="StaticBody2D" parent="Walls" unique_id=308163691]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Floor" unique_id=1168613760]
+position = Vector2(1000, 500)
+shape = SubResource("RectangleShape2D_ewhre")
+
+[node name="Burn" type="Node" parent="." unique_id=632809837]
+
+[node name="Area2D" type="Area2D" parent="Burn" unique_id=451350518]
+
+[node name="Fire" type="CollisionPolygon2D" parent="Burn/Area2D" unique_id=1843670658]
+unique_name_in_owner = true
+position = Vector2(700, 1000)
+polygon = PackedVector2Array(0, 0, 300, -600, 600, 0)

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cmuyljyh3y3pc"]
+
+[ext_resource type="FontFile" uid="uid://dpjns6b5xokwl" path="res://Daydream DEMO.otf" id="1_cjnew"]
+[ext_resource type="Script" uid="uid://b6pskexfaac57" path="res://button.gd" id="2_goadl"]
+
+[node name="Titlescreen" type="Node2D" unique_id=1237829431]
+
+[node name="Button" type="Button" parent="." unique_id=1157784782]
+offset_left = 351.0
+offset_top = 250.0
+offset_right = 801.0
+offset_bottom = 370.0
+theme_override_fonts/font = ExtResource("1_cjnew")
+theme_override_font_sizes/font_size = 100
+text = "Play"
+script = ExtResource("2_goadl")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
