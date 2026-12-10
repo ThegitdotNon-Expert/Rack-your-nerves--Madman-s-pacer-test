@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://bxne3ko36tl5k" path="res://pickupCoin (1).wav" id="10_hve3p"]
 [ext_resource type="Texture2D" uid="uid://bhrhmrfosuckn" path="res://images.jpg" id="11_mfdv2"]
 [ext_resource type="Script" uid="uid://dly6sw4so0rtk" path="res://restart.gd" id="12_iotsf"]
+[ext_resource type="Script" uid="uid://bptyiqmclln53" path="res://title.gd" id="13_lc2xo"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_80nbo"]
 normal = Vector2(1, 0)
@@ -278,6 +279,27 @@ theme_override_font_sizes/font_size = 128
 text = "Restart?"
 script = ExtResource("12_iotsf")
 
+[node name="Title" type="Button" parent="." unique_id=1341381327]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1700.0
+offset_right = 1993.0
+offset_bottom = 1900.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_feb5d")
+theme_override_font_sizes/font_size = 128
+text = "Title screen"
+script = ExtResource("13_lc2xo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=214800181]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+position = Vector2(7, -559)
+scale = Vector2(10, 10)
+texture = ExtResource("11_mfdv2")
+
 [connection signal="body_entered" from="Burn/Area2D" to="." method="Characterenter"]
 [connection signal="pressed" from="ClickPanel/BottomLeft" to="." method="_on_bottom_left_pressed"]
 [connection signal="pressed" from="ClickPanel/CentreLeft" to="." method="_on_centre_left_pressed"]
@@ -289,3 +311,4 @@ script = ExtResource("12_iotsf")
 [connection signal="pressed" from="ClickPanel/BottomMiddle" to="." method="_on_bottom_middle_pressed"]
 [connection signal="pressed" from="ClickPanel/BottomRight" to="." method="_on_bottom_right_pressed"]
 [connection signal="pressed" from="Restart" to="Restart" method="_on_pressed"]
+[connection signal="pressed" from="Title" to="Title" method="_on_pressed"]

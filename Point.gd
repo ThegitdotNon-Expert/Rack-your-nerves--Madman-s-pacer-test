@@ -41,6 +41,7 @@ var Alive = true
 @onready var Deathsound = $"Sound Effects/Synth"
 @onready var Correctsound = $"Sound Effects/PickupCoin(1)"
 var Deathsoundalready := false
+var imminentwin := 1.0
 
 @onready var Clickpanel := $ClickPanel
 
@@ -101,6 +102,9 @@ func PointGain():
 	Spiketween.tween_property(Fire, "position", Vector2(Fire.position.x, clamp(Fire.global_position.y + 150, maxFireHeight, 1000)), 0.5)
 	if JumpStutter < 0.35:
 		JumpStutter = 0.35
+	if Points == 10:
+		var whitescreen = $Sprite2D.create_tween()
+		whitescreen.tween_property($Sprite2D, "modulate", Color(), 1)
 
 func Die():
 	if Alive == true:
@@ -117,6 +121,10 @@ func Jump():
 		JumpStutter = JumpStutterLength
 
 func _process(delta: float) -> void:
+	if Points == 10:
+		imminentwin -= delta
+		if imminentwin <= 0:
+			get_tree().change_scene_to_file("res://credits.tscn")
 	if Alive == true:
 		Slowdownafterpzl -= delta
 		var mousepos = get_global_mouse_position()

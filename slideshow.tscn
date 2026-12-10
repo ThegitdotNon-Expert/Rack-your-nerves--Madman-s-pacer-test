@@ -96,5 +96,14 @@ theme_override_font_sizes/font_size = 64
 text = "Prev
 "
 
+[node name="Label" type="Label" parent="Button" unique_id=852896071]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.20700002
+anchor_bottom = 0.15400001
+theme_override_fonts/font = ExtResource("4_c0x0y")
+theme_override_font_sizes/font_size = 32
+text = "Space to jump btw"
+
 [connection signal="pressed" from="Button/Next" to="Button" method="_on_next_pressed"]
 [connection signal="pressed" from="Button/Prev" to="Button" method="_on_prev_pressed"]

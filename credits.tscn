@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dm8ou6cgy4mvl"]
+
+[ext_resource type="Script" uid="uid://pfkyu7v1olph" path="res://credits.gd" id="1_c1t8d"]
+[ext_resource type="FontFile" uid="uid://dpjns6b5xokwl" path="res://Daydream DEMO.otf" id="1_nm7lk"]
+[ext_resource type="Texture2D" uid="uid://boqvurno3nxhv" path="res://Thegoat.png" id="3_g4wvt"]
+[ext_resource type="Texture2D" uid="uid://bhrhmrfosuckn" path="res://images.jpg" id="4_pjc1l"]
+
+[node name="Credits" type="Control" unique_id=1693404686]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c1t8d")
+
+[node name="Label" type="Label" parent="." unique_id=739071326]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.18
+anchor_right = 0.7
+anchor_bottom = 0.7
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_nm7lk")
+theme_override_font_sizes/font_size = 64
+text = "Do You know what you are?"
+vertical_alignment = 1
+autowrap_mode = 2
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Label2" type="Label" parent="." unique_id=424597709]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.18
+anchor_right = 0.7
+anchor_bottom = 0.7
+offset_top = -405.64
+offset_right = 40.0
+offset_bottom = 22.99997
+theme_override_fonts/font = ExtResource("1_nm7lk")
+theme_override_font_sizes/font_size = 64
+text = "A GOAT!"
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Label3" type="Label" parent="." unique_id=1302032307]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.18
+anchor_right = 0.7
+anchor_bottom = 0.7
+offset_left = -323.6
+offset_top = -405.64
+offset_right = 826.60004
+offset_bottom = 22.99997
+theme_override_fonts/font = ExtResource("1_nm7lk")
+theme_override_font_sizes/font_size = 60
+text = "Thanks for playing!!"
+vertical_alignment = 1
+
+[node name="Thegoat" type="Sprite2D" parent="." unique_id=178750013]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(565, 409)
+texture = ExtResource("3_g4wvt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=129559750]
+modulate = Color(0, 0, 0, 0)
+z_index = 1
+position = Vector2(7, -559)
+scale = Vector2(10, 10)
+texture = ExtResource("4_pjc1l")
